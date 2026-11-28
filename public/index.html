@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample proctored exam</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Sample proctored exam</h1>
+  <p class="lead">A two-section exam proctored by ProctorSafe. Your camera and microphone are used while the exam runs.</p>
+
+  <section id="step-setup" class="card">
+    <h2>1. Check your setup</h2>
+    <p>Confirms your browser, camera and microphone are ready before anything starts.</p>
+    <button id="check-btn" type="button">Check my setup</button>
+    <ul id="check-results" class="checks"></ul>
+    <p id="start-hint" class="hidden">You're ready. Starting the exam opens a short onboarding check.</p>
+    <button id="start-btn" type="button" class="hidden">Start the exam</button>
+    <p id="start-error" class="bad" role="alert"></p>
+  </section>
+
+  <section id="section-mcq" class="card hidden">
+    <h2>Section 1: Multiple choice</h2>
+    <fieldset>
+      <legend>Q1. Which data protection law applies to exam candidates in the EU?</legend>
+      <label class="choice"><input type="radio" name="q1" value="a"> GDPR</label>
+      <label class="choice"><input type="radio" name="q1" value="b"> HIPAA</label>
+      <label class="choice"><input type="radio" name="q1" value="c"> COPPA</label>
+    </fieldset>
+    <fieldset>
+      <legend>Q2. What does a proctoring trust score summarise?</legend>
+      <label class="choice"><input type="radio" name="q2" value="a"> The candidate's grade</label>
+      <label class="choice"><input type="radio" name="q2" value="b"> The integrity signals seen during the session</label>
+      <label class="choice"><input type="radio" name="q2" value="c"> Network speed</label>
+    </fieldset>
+    <button id="next-btn" type="button">Next section</button>
+  </section>
+
+  <section id="section-oral" class="card hidden">
+    <h2>Section 2: Oral response</h2>
+    <p>Answer out loud in a few sentences: why might an exam allow speaking in one section but not another?</p>
+    <p class="lead">Speaking is expected here. A Section Exemption named after this section's label can turn microphone checks off for it.</p>
+    <button id="submit-btn" type="button">Submit the exam</button>
+  </section>
+
+  <section id="step-done" class="card hidden">
+    <h2>Exam submitted</h2>
+    <p>Your platform reads the outcome server-side. <a id="results-link" href="/results.html">See what it received</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Live SDK events</h2>
+    <ul id="event-log"><li>No events yet.</li></ul>
+  </section>
+</main>
+
+<!-- The ProctorSafe SDK is a script tag, not an npm package. Change the host only if
+     ProctorSafe gave you another one (and set PROCTORSAFE_BASE_URL to match). -->
+<script src="https://www.proctorsafe.eu/sdk/proctor.iife.js"></script>
+<script src="/config.js"></script>
+<script src="/exam.js"></script>
+</body>
+</html>

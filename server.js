@@ -28,7 +28,6 @@ app.use(express.static('public'));
 // Non-secret settings the exam page needs. Never put a key in here.
 app.get('/config.js', (_req, res) => {
   const pageConfig = {
-    baseUrl: config.baseUrl,
     tenantName: config.tenant,
     proctoringProfile: config.profile || null,
     devicePolicy: config.devicePolicy || null,
