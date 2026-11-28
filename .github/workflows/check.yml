@@ -1,0 +1,28 @@
+name: check
+
+# Runs on every change, and nightly against the SDK types that are live on ProctorSafe, so a
+# change to the SDK that breaks this starter shows up as a failed run rather than a confused user.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type-check the exam page against the live SDK types
+        run: npm run check
+      - name: Unit tests (signing, webhook verification, config)
+        run: npm test
