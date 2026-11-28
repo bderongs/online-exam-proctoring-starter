@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam results</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>What your platform received</h1>
+  <p class="lead">Read server-side with your API key from the ProctorSafe session data API, plus the webhooks delivered to this server. In a real platform this is a reviewer or admin view, not something the candidate sees.</p>
+
+  <section class="card">
+    <h2>Trust score</h2>
+    <p id="score" class="score">…</p>
+    <p id="status" class="lead"></p>
+  </section>
+
+  <section class="card">
+    <h2>AI Insights</h2>
+    <p id="ai-action"></p>
+    <p id="ai-summary"></p>
+    <ul id="ai-highlights"></ul>
+    <p id="ai-note" class="lead"></p>
+  </section>
+
+  <section class="card">
+    <h2>Webhooks received</h2>
+    <ul id="webhooks"><li>None yet. Webhooks need a public https URL: see the README.</li></ul>
+  </section>
+
+  <p id="error" class="bad" role="alert"></p>
+  <p><a href="/">Take the exam again</a></p>
+</main>
+<script src="/results.js"></script>
+</body>
+</html>
