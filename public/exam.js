@@ -5,8 +5,8 @@
 /** @typedef {import('../types/proctor').ProctorConfig} ProctorConfig */
 /** @typedef {import('../types/proctor').SignRequest} SignRequest */
 
+// `Proctor` is the global the SDK script tag defines. Don't redeclare it.
 const config = window.STARTER_CONFIG;
-const Proctor = window.Proctor;
 
 /** @param {string} id */
 const el = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
@@ -41,7 +41,14 @@ el('check-btn').addEventListener('click', async () => {
   const results = el('check-results');
   results.textContent = 'Checking…';
 
-  const requirements = await Proctor.checkRequirements({ showLoadingProgress: true });
+  let requirements;
+  try {
+    requirements = await Proctor.checkRequirements({ showLoadingProgress: true });
+  } catch (error) {
+    results.textContent = `The setup check failed: ${/** @type {Error} */ (error).message}`;
+    button.disabled = false;
+    return;
+  }
 
   results.textContent = '';
   /** @param {string} text @param {'ok'|'warn'|'bad'} tone */
