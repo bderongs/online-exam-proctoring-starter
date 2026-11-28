@@ -15,7 +15,7 @@
     "types:fetch": "node scripts/fetch-types.js",
     "typecheck": "tsc -p .",
     "check": "npm run types:fetch && npm run typecheck",
-    "test": "node --test test/"
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
