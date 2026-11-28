@@ -1,0 +1,4 @@
+node_modules/
+.env
+# Fetched from your ProctorSafe host by `npm run types:fetch`.
+types/proctor.d.ts

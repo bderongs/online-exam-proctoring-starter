@@ -1,0 +1,27 @@
+{
+  "name": "online-exam-proctoring-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Starter template for a proctored online exam built on the ProctorSafe SDK (Express + plain HTML).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "keys:generate": "node scripts/generate-keys.js",
+    "types:fetch": "node scripts/fetch-types.js",
+    "typecheck": "tsc -p .",
+    "check": "npm run types:fetch && npm run typecheck",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
